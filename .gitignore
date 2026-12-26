@@ -1,4 +1,5 @@
 data/*.duckdb
 data/*.wal
+data/raw/
 __pycache__/
 .pytest_cache/

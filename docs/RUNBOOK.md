@@ -1,7 +1,7 @@
 # Runbook
 
 ## Refresh
-1. Put the raw file in place (UCI Online Retail II as a pandas pickle) and run `python src/build_db.py <path>`.
+1. Run `python src/get_data.py` to download the raw file, then `python src/build_db.py`.
 2. Run `python src/forecast.py` to rebuild the forecast snapshots and segments.
 3. Run `pytest -q`. Do not publish if any test fails.
 4. Start the app: `streamlit run src/app.py`.

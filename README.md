@@ -4,7 +4,9 @@ A small planning reporting app on **real sales data**: 1.07 million invoice line
 
 The question a planning team asks every week: **how good are our forecasts, where are they biased, and which products need a planner's attention?** The app answers it from a SQL database (DuckDB, standing in for Snowflake), with written metric definitions, reconciliation tests and a runbook, the way a reporting tool should be handed over.
 
-![App screenshot](outputs/app_screenshot.png)
+![Short tour of the app](outputs/app_tour.gif)
+
+*The screens are from the working app; loading time is cut and the captions were added. Full page: [app_screenshot.png](outputs/app_screenshot.png).*
 
 ## What I found
 
@@ -31,7 +33,7 @@ Raw invoice lines (UCI Online Retail II)
   -> src/build_db.py   cleaning rules, weekly demand, DuckDB tables
   -> src/forecast.py   rolling snapshots: 49 weekly origins x 3 methods x lags 1 to 4 (4.4M forecasts), ABC/XYZ segments
   -> src/metrics.sql   one place for every metric (WMAPE, bias) as SQL views
-  -> src/app.py        Streamlit report: filters, KPIs, weekly trend, segment table, exception list, CSV export
+  -> src/app.py        Streamlit report: filters, KPIs, forecast vs sales chart, error by type of demand, biggest misses, one-product view, CSV export
   -> tests/            reconciliation and logic checks (pytest)
 ```
 
@@ -46,6 +48,9 @@ Definitions are in [docs/METRICS.md](docs/METRICS.md) and refresh steps in [docs
 
 ## Limits
 
+- **Some cancellations are known only later.** I remove a sale if it was cancelled at any time. About 55% of the cancelled units were cancelled in the same week, so a planner would have seen those in time. The rest came later, so the clean history is slightly better than what a planner had on the day.
+- **Product classes use the test year.** ABC and XYZ are set on the same year the forecasts are tested on. As a check, I picked the top sellers from the year before instead: the 8-week average still beats copying last week (86% error against 94%), so the ranking of the methods holds.
+
 - A giftware wholesaler, not a footwear brand. The method carries over; the numbers do not.
 - There is no stock or purchase-order data in this dataset, so the app covers demand and forecast accuracy, not inventory or supply.
 - The methods are simple on purpose, to compare against a baseline. A real planning system (Kinaxis, M3) would use richer statistical models and planner overrides.
@@ -54,8 +59,9 @@ Definitions are in [docs/METRICS.md](docs/METRICS.md) and refresh steps in [docs
 ## Run it
 
 ```bash
-pip install pandas numpy duckdb streamlit pytest
-python src/build_db.py path/to/online_retail_ii.pkl   # the raw data as a pandas pickle
+pip install -r requirements.txt
+python src/get_data.py    # downloads the raw data
+python src/build_db.py
 python src/forecast.py
 pytest -q
 streamlit run src/app.py

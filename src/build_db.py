@@ -13,7 +13,7 @@ import duckdb
 import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-RAW = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/proj/stock-reconciliation-root-cause/data/raw/online_retail_ii.pkl"
+RAW = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "raw", "online_retail_ii.pkl")
 DB = os.path.join(ROOT, "data", "planning.duckdb")
 NON_PRODUCT = {"POST", "DOT", "M", "C2", "D", "S", "BANK CHARGES", "AMAZONFEE", "CRUK", "PADS", "ADJUST", "ADJUST2", "TEST001", "TEST002", "B", "gift_0001_10", "gift_0001_20", "gift_0001_30", "gift_0001_40", "gift_0001_50"}
 EUROPE = {"France", "Germany", "Netherlands", "EIRE", "Belgium", "Spain", "Switzerland", "Portugal", "Italy", "Sweden", "Norway",
