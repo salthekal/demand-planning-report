@@ -156,5 +156,5 @@ with st.container(key="card5", border=True):
         "off": st.column_config.NumberColumn("Too high (+) or low (-)", format="%+.0f%%"),
         "error": st.column_config.NumberColumn("Error", format="%.0f%%")})
     st.download_button("Download the list (CSV)", ex.drop(columns="product").to_csv(index=False), "forecast_exceptions.csv", icon=":material/download:")
-st.caption("Real weekly demand: UCI Online Retail II, December 2009 to December 2011. Each forecast uses only what was known at the time. "
+st.caption("Real weekly demand: UCI Online Retail II, December 2009 to December 2011. Each forecast uses only what was known at the time, including cancellations and top sellers. The list to check uses today's top sellers. "
            "Definitions: docs/METRICS.md. Data checks: tests/. Refresh steps: docs/RUNBOOK.md.")

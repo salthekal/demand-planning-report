@@ -12,6 +12,8 @@
 - No cancellations, negative quantities or zero prices in the clean lines.
 - Every forecast was made before its target week (no look-ahead).
 - Forecast actuals equal the weekly fact table.
+- A cancelled sale stays in the history until the week it was cancelled, and not longer.
+- Product classes use only revenue up to the forecast week.
 - WMAPE formula checked on a hand-worked example.
 
 ## If something breaks
